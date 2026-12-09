@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paulo R. Lisboa de Almeida</title>
 <meta name="description" content="Professor at the Department of Informatics, Federal University of Paraná (UFPR). Machine Learning, Smart Cities and Concept Drift.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -75,16 +74,16 @@
           <span class="v">Expert Systems with Applications (ESWA), 2018. <a href="https://www.sciencedirect.com/science/article/pii/S0957417418301611">PDF</a></span>
         </li>
       </ul>
-      <p style="margin-top:28px"><a class="btn" href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">All publications on Google Scholar</a></p>
+      <p class="after"><a class="btn" href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">All publications on Google Scholar</a></p>
     </div>
   </div>
 </section>
 
 <section class="dsbd" id="dsbd">
   <div class="wrap row">
-    <a href="https://dsbd-research.github.io/" aria-label="DSBD research group"><img src="https://dsbd-research.github.io/img/logo.webp" alt="DSBD logo, a blue parrot" width="140"></a>
+    <a href="https://dsbd-research.github.io/" aria-label="DSBD research group"><img src="assets/img/dsbd-logo.png" alt="DSBD logo, a blue parrot" width="150" height="162"></a>
     <div>
-      <h2 style="margin-bottom:14px">Data Science &amp; Big Data (DSBD)</h2>
+      <h2 class="tight">Data Science &amp; Big Data (DSBD)</h2>
       <p>I’m a researcher at the Data Science &amp; Big Data research group. The laboratory was created in 2018 and is part of the Department of Informatics (DInf) and the Department of Statistics (DEst) at UFPR.</p>
       <p>We are currently accepting master’s and PhD students.</p>
       <a class="btn" href="https://dsbd-research.github.io/">Visit the DSBD website</a>
@@ -138,16 +137,7 @@
   </div>
 </footer>
 
-<script>
-// Email is assembled in the browser so spam bots can't scrape it.
-(function(){
-  var user = "paulo", domain = "inf.ufpr.br";
-  if(user){ var p = document.getElementById("mail"), a = user + "@" + domain;
-    p.innerHTML = 'Email: <a href="mailto:' + a + '">' + a + '</a>'; p.hidden = false; }
-  document.getElementById("yr").textContent = new Date().getFullYear();
-})();
-
-</script>
+<script src="assets/main.js" defer></script>
 <script src="assets/drift.js" defer></script>
 </body>
 </html>

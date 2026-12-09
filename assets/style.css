@@ -3,8 +3,8 @@
   --accent:#d92652; --accent-ink:#ffffff; --link:#b81d44;
   --night:#12131a; --night-ink:#f2f3f8; --night-muted:#a9adbf;
   --code-bg:#12131a; --code-ink:#e8eaf3; --code-inline:#e9ebf3;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --display:"Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono:ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 }
 @media (prefers-color-scheme: dark){
@@ -54,6 +54,8 @@ h2{font:700 1.9rem/1.1 var(--display);margin:0;letter-spacing:-.01em}
 .row > h2{position:relative;padding-top:14px}
 .row > h2::before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;background:var(--accent)}
 .lead{margin:0 0 24px;color:var(--muted)}
+.after{margin-top:28px}
+h2.tight{margin-bottom:14px}
 ul.plain{list-style:none;margin:0;padding:0}
 
 .pubs li{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line)}
@@ -86,6 +88,7 @@ footer.slim .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 
 /* content pages */
 .page-head{background:var(--night);color:var(--night-ink);padding:44px 0 40px}
+.page-head .wrap.block{display:block}
 .page-head h1{font:700 clamp(2rem,4.4vw,3rem)/1.05 var(--display);margin:0;letter-spacing:-.02em;max-width:20em}
 .page-head p{color:var(--night-muted);margin:14px 0 0;max-width:40em;font-size:1.1rem}
 .crumbs{margin:0 0 14px;font-size:.9rem;color:var(--night-muted)}
@@ -152,3 +155,4 @@ footer.slim .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
   .lectures .m{grid-column:2}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.prose a[rel="license"] img{display:block;margin:0 0 10px}
