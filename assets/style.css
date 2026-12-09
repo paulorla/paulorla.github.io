@@ -158,8 +158,6 @@ footer.slim .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 .prose a[rel="license"] img{display:block;margin:0 0 10px}
 
 /* publications list (rendered from publications.bib) */
-.btn.ghost-dark{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost-dark:hover{border-color:var(--accent);color:var(--ink)}
 .pubs .bib{margin-top:8px}
 .pubs summary{display:inline-block;cursor:pointer;color:var(--link);font-size:.9rem}
 .pubs pre{background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.5;margin:10px 0;font-size:.85rem}

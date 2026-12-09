@@ -5,7 +5,7 @@
 
   var box = document.getElementById("pubs");
   if (!box) return;
-  var mode = box.getAttribute("data-mode") || "all";            // "selected" or "all"
+  var mode = box.getAttribute("data-mode") || "list";           // "list" (flat) or "all" (grouped by year)
   var src = box.getAttribute("data-source") || "publications.bib";
 
   /* ------------------------------------------------------------------ BibTeX parsing */
@@ -128,6 +128,7 @@
   function initials(given) {
     return given.split(/[\s ]+/).filter(Boolean).map(function (w) {
       if (/^([A-ZÀ-Þ]\.)+$/.test(w)) return w;                  // already "P." or "R.L."
+      if (/^[A-ZÀ-Þ]{2,3}$/.test(w)) return w.split("").join(". ") + ".";   // Scholar style: "VL" -> "V. L."
       if (!/^[A-ZÀ-Þ]/.test(w)) return "";                      // particles: de, van, ...
       return w.split("-").map(function (p) { return p.charAt(0) + "."; }).join("-");
     }).filter(Boolean).join(" ");
@@ -167,10 +168,6 @@
     return parts.length ? parts.join(", ") + "." : "";
   }
 
-  function rawForDisplay(raw) {          // hide our own site-only field from the copyable entry
-    return raw.replace(/^[ \t]*selected[ \t]*=.*\n?/gim, "").trim();
-  }
-
   /* ------------------------------------------------------------------ rendering */
 
   function el(tag, cls, text) {
@@ -187,7 +184,7 @@
   }
 
   function renderBibBlock(e) {
-    var text = rawForDisplay(e.raw);
+    var text = e.raw.trim();
     var d = el("details", "bib");
     d.appendChild(el("summary", null, "BibTeX"));
     var pre = el("pre");
@@ -234,20 +231,16 @@
     return li;
   }
 
-  function isSelected(e) { return /^(true|yes|1)$/i.test((e.fields.selected || "").trim()); }
-
   function render(entries) {
     var sorted = entries.map(function (e, i) { return { e: e, i: i, y: parseInt(e.fields.year, 10) || 0 }; })
       .sort(function (a, b) { return (b.y - a.y) || (a.i - b.i); });
     var list = sorted.map(function (x) { return x.e; });
     box.textContent = "";
 
-    if (mode === "selected") {
-      var sel = list.filter(isSelected);
-      if (!sel.length) sel = list.slice(0, 3);
-      var ul = el("ul", "plain pubs");
-      sel.forEach(function (e) { ul.appendChild(renderItem(e)); });
-      box.appendChild(ul);
+    if (mode === "list") {
+      var flat = el("ul", "plain pubs");
+      list.forEach(function (e) { flat.appendChild(renderItem(e)); });
+      box.appendChild(flat);
       return;
     }
 
