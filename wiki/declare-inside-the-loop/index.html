@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declare inside the loop · Paulo R. Lisboa de Almeida</title>
+<meta name="description" content="Declare inside the loop: programming wiki note with example code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Paulo R. Lisboa de Almeida</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../../index.html#research">Research</a></li>
+        <li><a href="../../teaching/">Teaching</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../wiki/" aria-current="page">Wiki</a></li>
+        <li><a href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Scholar</a></li>
+        <li><a href="http://lattes.cnpq.br/3557497581433497">Lattes</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="page-head">
+  <div class="wrap" style="display:block">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../">Wiki</a></p>
+    <h1>Declare inside the loop</h1>
+    
+  </div>
+</div>
+<main id="main" class="page">
+  <div class="wrap single">
+    <article class="prose">
+<p class="notice"><strong>This note is being moved from the previous site.</strong> The example is here; the explanation is coming back.</p>
+<p class="file">simple.c · <a href="simple.c">download</a></p><pre><code>#include &lt;stdio.h&gt;
+
+#define M 4
+
+//declaring the variable inside the loop
+int main(){
+    int array[M];
+    int sum = 0;
+
+    for(size_t i=0; i&lt;M; ++i)
+        array[i] = i;
+
+    for(size_t i=0; i&lt;M; ++i){
+        printf(&quot;%d &quot;, array[i]);
+        sum += array[i];
+    }
+    printf(&quot;\nSum: %d\n&quot;, sum);
+
+    return 0;
+}</code></pre>
+<p class="file">simpleOutside.c · <a href="simpleOutside.c">download</a></p><pre><code>#include &lt;stdio.h&gt;
+
+#define M 4
+
+//declaring the variable outside the loop
+int main(){
+    int array[M];
+    int sum = 0;
+    size_t i;
+
+    for(i=0; i&lt;M; ++i)
+        array[i] = i;
+
+    for(i=0; i&lt;M; ++i){
+        printf(&quot;%d &quot;, array[i]);
+        sum += array[i];
+    }
+    printf(&quot;\nSum: %d\n&quot;, sum);
+
+    return 0;
+}</code></pre>
+<p class="file">main.c · <a href="main.c">download</a></p><pre><code>#include &lt;stdio.h&gt;
+
+#define L 4
+#define C 8
+
+int main(){
+    int mat[L][C];
+
+    for(size_t i=0; i&lt;L; ++i){
+        for(size_t j=0; j&lt;C; ++j){
+            mat[i][j] = j;
+        }
+    }
+
+    for(size_t i=0; i&lt;L; ++i){
+        for(size_t j=0; j&lt;C; ++j){
+            printf(&quot;%d &quot;, mat[i][j]);
+        }
+        putchar(&#x27;\n&#x27;);
+    }
+
+    return 0;
+}</code></pre>
+<figure><img src="assemblyWithoutO.png" alt="Assembly generated for both versions without optimization. The differences are highlighted."><figcaption>Assembly generated for both versions without optimization. The differences are highlighted.</figcaption></figure>
+<figure><img src="assemblyWithO1.png" alt="The same comparison compiled with -O1."><figcaption>The same comparison compiled with <code>-O1</code>.</figcaption></figure>
+    </article>
+    
+  </div>
+</main>
+<footer class="slim">
+  <div class="wrap">
+    <span>© 2026 Paulo R. Lisboa de Almeida</span>
+    <span><a href="../../index.html#contact">Contact</a> · <a href="https://github.com/paulorla">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

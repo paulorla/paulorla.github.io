@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dynse Framework · Paulo R. Lisboa de Almeida</title>
+<meta name="description" content="A Java framework that handles concept drift through dynamic selection of classifiers, built on MOA and Weka.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Paulo R. Lisboa de Almeida</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="wiki/">Wiki</a></li>
+        <li><a href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Scholar</a></li>
+        <li><a href="http://lattes.cnpq.br/3557497581433497">Lattes</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="page-head">
+  <div class="wrap" style="display:block">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="index.html#projects">Projects</a></p>
+    <h1>The Dynse Framework</h1>
+    <p>A Java framework that handles concept drift through dynamic selection of classifiers, built on MOA and Weka.</p>
+  </div>
+</div>
+<main id="main" class="page">
+  <div class="wrap">
+    <article class="prose">
+
+
+                        <h2 id="whatIsDynse">What is the Dynse?</h2>
+                        <p>The Dynse (Dynamic Selection Based Drift Handler) is a Framework developed to deal with Concept Drift Problems by means of the Dynamic Classifiers Selection.</p>
+                        <p>The Framework was built in Java using the <a href="http://moa.cms.waikato.ac.nz/">MOA</a> and <a href="http://www.cs.waikato.ac.nz/ml/weka/">Weka</a> Frameworks.</p>
+
+                        <h2 id="pklot">PKLot - Concept Drift Benchmark</h2>
+                        <p>If you are looking for the concept drift version of the PKLot benchmark extraction files and protocol, please follow this <a href="pklotConceptDrift.html">link</a>.</p>
+
+                        <h2 id="license">License</h2>
+                        <p>The Dynse Framework is an open source project issued under the <a href="https://www.gnu.org/licenses/">GNU General Public License 3</a>.</p>
+                        
+                        <h2 id="materials">You will Need</h2>
+                        <ul>
+                            <li><a href="https://java.com/en/download/">Java 1.8</a></li>
+                            <li><a href="https://www.eclipse.org/downloads/?">Eclipse Neon IDE</a> - Alternatively you may build using Apache Maven</li>
+                            <li><a href="https://maven.apache.org/">Apache Maven</a> - Necessary even if you are using Eclipse</li>
+                        </ul>
+
+                        <h2 id="cloneRepository">Get the Project from the repository</h2>
+                        <p>The Project is hosted in the GitHub platform. You may download the project following one of the next three options:</p>
+                        <p><b>Clone using a SSH-Key: </b> <code>git clone git@github.com:paulorla/dynse.git</code></p>
+                        <p><b>Anonymous Clone: </b> <code>git clone https://github.com/paulorla/dynse.git</code></p>
+                        <p><b>Download Zip:</b> <a href="https://github.com/paulorla/dynse/archive/master.zip"><code>dynse.zip</code></a></p>
+
+
+                        <h2 id="importEclipse">Import the Project into Eclipse</h2>
+                        <ol>
+                            <li>Clone the dynse into a directory of your choice. See <a href="#cloneRepository"> how to get the framework from the repository</a></li>
+                            <li>A <code>dynse</code> directory will be created</li>
+                            <li>Open the Eclipse passing the <code>dynse</code> directory (the one that has the folders <code>dynse</code> and <code>RemoteSystemsTempFiles</code> in it) as the path for the Workspace. If you can't change your Workspace check the <a href="#faq">FAQ</a>.</li>
+                            <li>Go to <code>File -> Import -> Existing Projects Into Workspace</code></li>
+                            <li>In <code>Select Root Directory</code>, select <code>Browse</code>, and then click in <code>OK</code> (the root directory is the same you used to create the workspace)</li>
+                            <li>In <code>Projects</code> the <code>dynse</code> Project will appear marked.</li>
+                            <li>Click in <code>Finish</code>. It may take a while to Eclipse import the project and automatically download the project dependencies (through the Apache Maven)</li>
+                            <li>Add the <a href="#sizeOfFag">SizeOfFag</a> path in the Run Configuration.</li>
+                        </ol>
+
+
+                        <h2 id="buildMaven">Build Using Apache Maven (Optional)</h2>
+                        <ol>
+                            <li>Open a terminal in the <code>dynse</code> directory (the directory that has the pom.xml file)</li>
+                            <li>Execute the command: <code>mvn install</code></li>
+                            <li>The built jar will be generated in the <code>target</code> directory</li>
+                        </ol>
+
+                        <h2 id="sizeOfFag">SizeOfFag</h2>
+                        <p>The <code>sizeofag-1.0.0.jar</code> can be found <a href="https://code.google.com/archive/p/sizeofag/downloads"><b>here</b></a> </p>
+
+                        <p><b>Eclipse</b></p>
+                        <p>Right click on your project on Eclipse <code>-> Run As -> Run Configurations...</code></p>
+                        <p>Go to the <code>Arguments</code> Tab</p>
+                        <p>In the <code>VM Arguments</code> box, insert</p>
+                        <p><code>-javaagent:[PATH_TO_SIZE_OF_FAG]/sizeofag-1.0.0.jar</code></p>
+                        <p>Example:</p>
+                        <pre><code>-javaagent:/home/user/.m2/repository/com/googlecode/sizeofag/sizeofag/1.0.0/sizeofag-1.0.0.jar</code></pre>
+
+                        <p><b>Command Line</b></p>
+
+                        <p>If you are running the project from command line (e.g. you built the project using the Apache maven), just execute the generated jar as follows: </p>
+                        <pre><code>java -javaagent:[PATH_TO_SIZE_OF_FAG]/sizeofag-1.0.0.jar -jar [DYNSE_JAR].jar</code></pre>
+                        
+                        <p>Example:</p>
+<pre><code>java -javaagent:/home/user/.m2/repository/com/googlecode/sizeofag/sizeofag/1.0.0/sizeofag-1.0.0.jar -jar dynse.jar</code></pre>
+
+
+                        <h2 id="datasets">Datasets</h2>
+                        <p><b>Nebraska-Norm</b><span class="pending-tag">download being restored</span> - The normalized version of the Nebraska Weather Dataset (the original version can be found <a href="http://users.rowan.edu/~polikar/research/NSE/"> here</a>).</p>
+
+						<p><b>Checkerboard</b><span class="pending-tag">download being restored</span> - The arff converted files from the checkerboard datasets (the original version can be found <a href="http://users.rowan.edu/~polikar/research/NSE/"> here</a>).</p>
+
+						<p><b>Gaussian</b><span class="pending-tag">download being restored</span> - The arff converted files from the gaussian datasets (the original version can be found <a href="http://users.rowan.edu/~polikar/research/NSE/"> here</a>).</p>
+
+						<p><a href="http://sourceforge.net/projects/moa-datastream/files/Datasets/Classification/covtypeNorm.arff.zip/download/"><b>Forest Covertype</b></a> - The normalized arff of the Forest Covertype dataset (note: this dataset is hosted in the MOA repository).</p>
+
+						<p><b>Digit-Norm</b><span class="pending-tag">download being restored</span> - The normalized version of the Digit Dataset (the original version can be found <a href="https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits"> here</a>).</p>
+
+                        <p><b>Digit</b><span class="pending-tag">download being restored</span> - The non-normalized version of the Digit Dataset (in this version the data were just put in the arff format).</p>
+
+                        <p><b>Letters-Norm</b><span class="pending-tag">download being restored</span> - The normalized version of the Letters Dataset (the original version can be found <a href="https://archive.ics.uci.edu/ml/datasets/letter+recognition"> here</a>).</p>
+
+                        <p><b>Letters</b><span class="pending-tag">download being restored</span> - The non-normalized version of the Letters Dataset (in this version the data were just put in the arff format).</p>
+
+
+
+                        <h2 id="defaultFactory">Create a Dynse using the Default Factory</h2>
+
+                        <p>The project contains a default factory to build a ready to use Dynse Configuration. To use the factory follow the example:</p>
+                        <pre><code>AbstractDynseFactory realConceptDriftFactory = new RealConceptDriftDynseFactory();
+StreamDynse dynse = realConceptDriftFactory.createDefaultDynseKE(100);</code></pre>
+
+						<p>The above example will create a configuration of the Dynse framework prepared for a Real Concept Drift, using a KNORA-Eliminate as the Classification Engine, where each classifier is trained for every 100 supervised instances received. To create a configuration for virtual concept drifts, follow the example: </p>
+
+                        <pre><code>AbstractDynseFactory virtualConceptDriftFactory = new VirtualConceptDriftDynseFactory();
+StreamDynse dynse = virtualConceptDriftFactory.createDefaultDynseKE(100);</code></pre>
+
+						<p>In both scenarios, the created <code>dynse</code> object can be used as any MOA classifier.</p>
+						<p>The factories are prepared to build a dynse configuration using any of the implemented Classification Engines (OLA, KNORA-E, A Priori, etc.).</p>
+						<p>The default configuration is:</p>
+						<p>Nearest Neighbors: 9 for the KNORA-E (and a slack =2), and 5 for the other classification engines.</p>
+						<p>Accuracy Estimation Window Size: <code>4 x the number of train instances</code> for real concept drifts, and <code>32 x the number of train instances</code> for virtual concept drifts.</p>
+						<p>Base Classifier: The pool of classifiers is built using Naive Bayes classifiers.</p>
+						<p>Pruning: Only the latest 25 classifiers are kept in the pool.</p>
+
+
+						<h2 id="testbeds">Using the Testbeds</h2>
+						<p>The project include a series of testbeds using different datasets as <b>examples</b>.</p>
+						<p>The testbeds are available in the package br.ufpr.dynse.testbed</p>
+						<p>You will need to manually select the test you want in the method <code>executeTests</code> of your testbed, and you may need to download the necessary dataset and set the path to it when the dataset is not artificially generated by the moa (e.g. the Digit testbed)</p>
+
+
+						<h2 id="customConfiguration">Creating a custom configuration</h2>
+
+						<p>If you do not want to use a default configuration, you can create your own custom configuration of the Dynse framework.</p>
+						<p>First of all, you will need to define the prunning engine. The original Dynse framework comes with 3 distinct implementations in the package <code>br.ufpr.dynse.prunningengine</code>: <code>AgeBasedPrunningEngine</code> (Remove the oldest classifier), <code>AccuracyBasedPrunningEngine</code> (Remove the worst performing classifier according to the current Accuracy Validation Window), and <code>NoPrunePrunningEngine</code> (keep all classifiers in the pool). If you want to implement your own prunning engine check the Section <a href="#extendPrunningEngine">Creating your own Prunning Engine</a></p>
+						<p>It is also necessary to define a classifiers factory, which is responsible to build the base classifiers that will be added to the pool. In the package <code>br.ufpr.dynse.classifier.factory</code> you can find a factory for Naive Bayes classifiers (<code>NaiveBayesFactory</code>) and to HoeffdingTree classifiers (<code>HoeffdingTreeFactory</code>). Check the Section <a href="#extendClassifiersFactory">Creating a Base Classifier Factory</a> to verify how to build your own base classifier factory.</p>
+						<p>The next step is to instantiate a Classification Engine. The Dynse framework already have many classification engines implemented. Just choose one in the package <code>br.ufpr.dynse.classificationengine</code>. When instantiating a classification engine, you will also need to specify the number of neighbors considered to estimate the classifiers competence in the current accuracy estimation window. To create your own classification engine check the Section <a href="#extendClassificationEngine">Creating your own Classification Engine</a>.</p>
+						<p>Finally, you will need to instantiate a <code>StreamDynse</code> (our implementation of the Dynse Framework) passing the required information to the constructor, including the number of samples used to train each classifier, and the size of the accuracy estimation window in batches (note: the instances accumulated before creating a new classifier are considered a batch in our implementation).</p>
+						<p>See a complete example below:</p>
+
+						<pre><code>import br.ufpr.dynse.classificationengine.IClassificationEngine;
+import br.ufpr.dynse.classificationengine.KnoraEliminateClassificationEngine;
+import br.ufpr.dynse.classifier.competence.IMultipleClassifiersCompetence;
+import br.ufpr.dynse.core.StreamDynse;
+import br.ufpr.dynse.prunningengine.AgeBasedPrunningEngine;
+import br.ufpr.dynse.prunningengine.DynseClassifierPrunningMetrics;
+import br.ufpr.dynse.prunningengine.IPrunningEngine;
+
+private static final int POOL_SIZE = 50;
+private static final int TRAIN_SIZE = 200;
+private static final int ACC_WINDOW_SIZE = 2;
+
+//...
+
+public void myTestMethod(){
+	//AgeBasedPrunningEngine - remove the oldest classifiers
+	IPrunningEngine&lt;DynseClassifierPrunningMetrics &gt; prungingEngine = new AgeBasedPrunningEngine(POOL_SIZE);//pool size set to 50
+	AbstractClassifierFactory classifierFactory = new NaiveBayesFactory();//naive bayes as the base learners
+	IClassificationEngine &lt;IMultipleClassifiersCompetence&gt; classificationEngine =
+			new KnoraEliminateClassificationEngine(7, 1);//K-E as the classification engine, 7 neighbors and slack variable = 1
+	StreamDynse dynse = new StreamDynse(classifierFactory,
+			TRAIN_SIZE, ACC_WINDOW_SIZE, classificationEngine, prungingEngine);//train a new classifier for every 200 supervised samples
+	//accuracy estimation window size set to 2 (i.e., 2x200 = 400 latest samples considered)
+
+	//...
+}</code></pre>
+						<p>The instantiated <code>StreamDynse</code> can be used as any MOA classifier.</p>
+
+						<h2 id="extendingFramework">Extending the Framework</h2>
+						<p>You may extend the Dynse framework and create your own classification engines, prunning engines, base classifiers factories, etc..</p>
+						<p>All you will need is to extend some classes and implement some interfaces, as explained in the next sections</p>
+						<p><b>Create a fork in the Git project, and share with us and other scientists your implementation! &nbsp; =)</b></p>
+
+						<h3 id="extendPrunningEngine">Creating your own Prunning Engine</h3>
+						<p>In order to implement your own prunning engine, you will need to implement the <code>IPrunningEngine</code> interface.</p>
+
+						<pre><code>public interface IPrunningEngine&lt;T extends DynseClassifierPrunningMetrics&gt; {
+	//returns the classifiers that must be removed from the pool
+	public List&lt;DynseClassifier&lt;T&gt;&gt; pruneClassifiers(DynseClassifier&lt;T&gt; newClassifier, List&lt;DynseClassifier&lt;T&gt;&gt; currentPool,
+			List&lt;Instance&gt; accuracyEstimationInstances) throws Exception;
+
+	public void meassureClassifier(DynseClassifier&lt;T&gt; classifier) throws Exception;
+
+	public void getPrunningEngineDescription(StringBuilder out);
+
+	public void getPrunningEngineShortDescription(StringBuilder out);
+}</code></pre>
+
+						<p>Your class must implement the <code>IPrunningEngine</code> passing a template that extends <code>DynseClassifierPrunningMetrics</code>, or the class <code>DynseClassifierPrunningMetrics</code> itself. This class is necessary to define the metrics used in your prunning process (e.g., the classifier's age).</p>
+
+						<p>The <code>pruneClassifiers</code> method take the newest created classifier, the current pool of classifiers and the current accuracy estimation window. The method must <b>return a list containing the classifiers that must be pruned</b> (this list can be empty). This method <b>should not</b> alter the current pool.</p>
+
+						<p>The <code>meassureClassifier</code> takes a classifier (often it will be the newest classifier created by the Dynse) and measures it according to the <code>DynseClassifierPrunningMetrics</code> (e.g., populate the creation time of the classifier).</p>
+
+						<p>The <code>getPrunningEngineDescription</code> just write a description of the prunning engine in <code>out</code>.</p>
+
+						<p>The <code>getPrunningEngineShortDescription</code> just write a short description of the prunning engine in <code>out</code>.</p>
+
+						<p>To see implementation examples, check the classes <code>AgeBasedPrunningEngine</code> and <code>AccuracyBasedPrunningEngine</code> available in the Dynse framework.</p>
+
+						<p>Note that it may be necessary to extend <code>AbstractDynse</code> in order to generate a Dynse version compatible with your prunning metrics if you are not using the original <code>DynseClassifierPrunningMetrics</code>, or you may use some castings, which may be unsafe. This is necessary since the <code>StreamDynse</code> was implemented to deal only with <code>DynseClassifierPrunningMetrics</code> due to the <a href="https://docs.oracle.com/javase/tutorial/java/generics/bridgeMethods.html"><b>type erasure problem</b></a> in Java.</p>
+
+						<h3 id="extendClassifiersFactory">Creating a Base Classifier Factory</h3>
+						<p>You may use any base classifier in the Dynse Framework (e.g., SVM, Naive Bayes, KNN, etc.).</p>
+						<p>For now, we have a <code>Naive Bayes</code> (<code>NaiveBayesFactory</code>) and <code>HoeffdingTree</code> (<code>HoeffdingTreeFactory</code>) factories implemented. If you want a factory for a different base classifier, just extend the <code>AbstractClassifierFactory</code> class. See next an example of the implementation of this class used in the <code>NaiveBayesFactory</code>:</p>
+
+						<pre><code>public class NaiveBayesFactory extends AbstractClassifierFactory {
+
+	private static final long serialVersionUID = 1L;
+
+	@Override
+	public Classifier createClassifier() throws Exception {
+		NaiveBayes classifier = new NaiveBayes();
+		classifier.prepareForUse();
+		return classifier;
+	}
+
+	@Override
+	public void getDescription(StringBuilder out) {
+		out.append(&quot;Naive Bayes Factory&quot;);
+	}
+
+	@Override
+	public void getShortDescription(StringBuilder out) {
+		out.append(&quot;NB&quot;);
+	}
+}</code></pre>
+
+						<p>The most important overriden method is the <code>createClassifier</code>, which must create and <code>prepareForUse</code> a base classifier (note that this method does not train the classifier).</p>
+						<p>The methods <code>getDescription</code> and <code>getShortDescription</code> just append a full and a short description description of the factory, respectively.</p>
+
+						<h3 id="extendClassificationEngine">Creating your own Classification Engine</h3>
+						<p>You may find several classification engines pre-implemented in the package <code>br.ufpr.dynse.classificationengine</code> (OLA, KNORA-E, A Priori, etc.).</p>
+						<p>If you want to implement your own classification engine, you must implement the interface <code>IClassificationEngine</code> follow described:</p>
+
+						<pre><code>public interface IClassificationEngine&lt;U extends IMultipleClassifiersCompetence&gt; extends Serializable{
+
+	public double[] classify(Instance instance, List&lt;DynseClassifier&lt;DynseClassifierPrunningMetrics&gt;&gt; availableClassifiers,
+			Map&lt;Instance, U&gt; competenceMappings, NearestNeighbourSearch nnSearch) throws Exception;
+
+	public NearestNeighbourSearch createNeighborSearchMethod();
+
+	public boolean getMapOnlyCorrectClassifiers();
+
+	public List&lt;DynseClassifier&lt;DynseClassifierPrunningMetrics&gt;&gt; getClassifiersUsedInLastClassification();
+
+	public void getClassificationEngineDescription(StringBuilder out);
+
+	public void getClassificationEngineShortDescription(StringBuilder out);
+
+	public void reset();
+}</code></pre>
+						
+						<p>Your class must pass a template that extends the <code>IMultipleClassifiersCompetence</code> interface, or the <code>IMultipleClassifiersCompetence</code> itself.</p>
+						<p>The method <code>classify</code> take the instance that must be classified, a list containing all available classifiers in the pool, a competence mapping of the classifiers' competences and a nearest neighbors search object that can be used to find the k-nearest neighbors of the current instance. This method must return a double array representing the classification (i.e., the <em>a posteriori</em> probabilities) of the instance.</p>
+						<p>The method <code>createNeighborSearchMethod</code> must return a nearest neighbors search object. Usually it will be an instance of the <code>moa.classifiers.lazy.neighboursearch.LinearNNSearch</code> class.</p>
+						<p>The method getMapOnlyCorrectClassifiers must return true if only the classifiers that correctly classify the instances in the current accuracy estimation window should be mapped in the competence mapping (e.g.,a <code>KNORA-E</code> based classification engine), or return false if all classifiers should be mapped (e.g., a <code>A Priori</code> based classification engine).</p>
+						<p>The method <code>getClassifiersUsedInLastClassification</code> must return a list containing all classifiers used in the classification of the latest test instance received.</p>
+						<p>The methods <code>getClassificationEngineDescription</code> and <code>getClassificationEngineShortDescription</code> just append a full and a short description description of the classification engine, respectively.</p>
+						<p>The method <code>reset</code> resets the classification engine to its initial state.</p>
+
+
+
+                        <h2 id="faq">FAQ</h2>
+
+                        <ol>
+                            <li><p>Question: I cannot change the location of my workspace in Eclipse</p>
+                                <p>Answer: Check <a href="https://help.eclipse.org/neon/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Freference%2Fref-workspaceswitch.htm">this</a> link.</p>
+                            </li>
+                            <li><p>Question: The results generated in the current framework implementation are slightly different from the Publications</p>
+                                <p>Answer: In our publications we used an older version of the MOA Framework (2014-11) and classifiers from the Weka 3-7-13. 
+                                In the current implementation we use the MOA 2016-04 and its classifiers, which may generate a small difference in the predictions.</p>
+                                <p>This difference is caused mainly (but not only) by the normalization of data, since the Weka classifiers and datasets used in previous experiments automatically normalized the information. If you normalize each batch before training/testing the results come closer to the published ones.</p>
+                                <p>To overcome this, we define the Naive Bayes as the base learners in the default DynseFactory, since this base learner is less sensitive to the normalization of data. If you want to use Hoeffding Trees (or any other classifier as base learner), in the AbstractDynseFactory change the line:</p>
+                                <pre><code>public final AbstractClassifierFactory classifierFactory = new NaiveBayesFactory();</code></pre>
+								<p><b>To</b></p>
+								<pre><code>public final AbstractClassifierFactory classifierFactory = new HoeffdingTreeFactory();</code></pre>
+                            </li>
+                            <li><p>Question: The Eclipse does not find the <code>Main</code> class</p>
+                                <p>Answer: Just open the <code>Main</code> class in the Eclipse (package <code>br.ufpr.dynse</code>) and then Run the Project</p>
+                            </li>
+                        </ol>
+                        <h2 id="references">References</h2>
+
+                        <ul>
+                            <li>
+                                Almeida, P. R. L., Oliveira, L. S., Britto Jr, A., S., Sabourin, R.<b> Adapting Dynamic Classifier Selection for Concept Drift</b>. Expert Systems with Applications, 2018. <a href="https://www.sciencedirect.com/science/article/pii/S0957417418301611"> See the publication.</a>
+                            </li>
+                            <li>
+                                Almeida, P., Oliveira, L. S., Britto Jr, A., Sabourin, R., <b>Handling Concept Drifts Using Dynamic Selection of Classifiers</b>. IEEE International Conference on Tools with Artificial Intelligence, San Jose, USA, 2016. <a href="http://ieeexplore.ieee.org/document/7814713/"> See the publication.</a>
+                            </li>
+                        </ul>
+                    
+    </article>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#whatIsDynse">What is the Dynse?</a></li><li><a href="#pklot">PKLot - Concept Drift Benchmark</a></li><li><a href="#license">License</a></li><li><a href="#materials">You will Need</a></li><li><a href="#cloneRepository">Get the Project from the repository</a></li><li><a href="#importEclipse">Import the Project into Eclipse</a></li><li><a href="#buildMaven">Build Using Apache Maven (Optional)</a></li><li><a href="#sizeOfFag">SizeOfFag</a></li><li><a href="#datasets">Datasets</a></li><li><a href="#defaultFactory">Create a Dynse using the Default Factory</a></li><li><a href="#testbeds">Using the Testbeds</a></li><li><a href="#customConfiguration">Creating a custom configuration</a></li><li><a href="#extendingFramework">Extending the Framework</a><ol><li><a href="#extendPrunningEngine">Creating your own Prunning Engine</a></li><li><a href="#extendClassifiersFactory">Creating a Base Classifier Factory</a></li><li><a href="#extendClassificationEngine">Creating your own Classification Engine</a></li></ol></li><li><a href="#faq">FAQ</a></li><li><a href="#references">References</a></li></ol></aside>
+  </div>
+</main>
+<footer class="slim">
+  <div class="wrap">
+    <span>© 2026 Paulo R. Lisboa de Almeida</span>
+    <span><a href="index.html#contact">Contact</a> · <a href="https://github.com/paulorla">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

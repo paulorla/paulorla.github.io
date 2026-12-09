@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paulo R. Lisboa de Almeida</title>
+<meta name="description" content="Professor at the Department of Informatics, Federal University of Paraná (UFPR). Machine Learning, Smart Cities and Concept Drift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Paulo R. Lisboa de Almeida</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="wiki/">Wiki</a></li>
+        <li><a href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Scholar</a></li>
+        <li><a href="http://lattes.cnpq.br/3557497581433497">Lattes</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Machine learning for data that keeps changing.</h1>
+      <p>I’m a professor at the Department of Informatics at the Federal University of Paraná (UFPR), Brazil. My research focuses on <strong>Machine Learning</strong>, mainly applied to <strong>Smart Cities</strong> and <strong>Concept Drift</strong>.</p>
+      <div class="btns">
+        <a class="btn" href="#research">Read my research</a>
+        <a class="btn ghost" href="https://github.com/paulorla">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/paulorla/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="viz">
+      <canvas id="drift" width="640" height="480" role="img" aria-label="Two groups of points drift across the plane. A dashed line, the original classifier, starts misclassifying them, while a solid line adapts."></canvas>
+      <div class="viz-ctl">
+        <label for="t">Drift over time</label>
+        <input id="t" type="range" min="0" max="100" value="0">
+      </div>
+      <p class="viz-cap">Concept drift: the data moves and the original decision boundary (dashed) starts to fail. Circled points are misclassified by it. Drag the slider, or let it play.</p>
+    </div>
+  </div>
+</div>
+
+<section id="research">
+  <div class="wrap row">
+    <h2>Research</h2>
+    <div>
+      <p class="lead">I’m a Machine Learning researcher. Some selected publications:</p>
+      <ul class="plain pubs">
+        <li>
+          <span class="t">A systematic review on computer vision-based parking lot management applied on public datasets</span>
+          <span class="a">Almeida, P. R. L., Alves, J. H., Parpinelli, R. S., Barddal, J. P.</span><br>
+          <span class="v">Expert Systems with Applications (ESWA), 2022. <a href="https://www.sciencedirect.com/science/article/pii/S0957417422002032">PDF</a></span>
+        </li>
+        <li>
+          <span class="t">Naïve approaches to deal with concept drifts</span>
+          <span class="a">Almeida, P. R. L., Oliveira, L. S., Britto Jr., A. S., Barddal, J. P.</span><br>
+          <span class="v">IEEE SMC, Toronto, 2020. <a href="https://ieeexplore.ieee.org/document/9283360">PDF</a></span>
+        </li>
+        <li>
+          <span class="t">Adapting dynamic classifier selection for concept drift</span>
+          <span class="a">Almeida, P. R. L., Oliveira, L. S., Britto Jr., A. S., Sabourin, R.</span><br>
+          <span class="v">Expert Systems with Applications (ESWA), 2018. <a href="https://www.sciencedirect.com/science/article/pii/S0957417418301611">PDF</a></span>
+        </li>
+      </ul>
+      <p style="margin-top:28px"><a class="btn" href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">All publications on Google Scholar</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="dsbd" id="dsbd">
+  <div class="wrap row">
+    <a href="https://dsbd-research.github.io/" aria-label="DSBD research group"><img src="https://dsbd-research.github.io/img/logo.webp" alt="DSBD logo, a blue parrot" width="140"></a>
+    <div>
+      <h2 style="margin-bottom:14px">Data Science &amp; Big Data (DSBD)</h2>
+      <p>I’m a researcher at the Data Science &amp; Big Data research group. The laboratory was created in 2018 and is part of the Department of Informatics (DInf) and the Department of Statistics (DEst) at UFPR.</p>
+      <p>We are currently accepting master’s and PhD students.</p>
+      <a class="btn" href="https://dsbd-research.github.io/">Visit the DSBD website</a>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap row">
+    <h2>Teaching</h2>
+    <ul class="plain links">
+      <li><a href="deep_learning/">Deep learning</a><span>Slides for the Deep Neural Networks course, from the perceptron to transformers and LLMs.</span></li>
+      <li><span class="name">C++<span class="tag">coming back</span></span><span>Object-oriented programming in C++. Designing for performance.</span></li>
+      <li><span class="name">Assembly<span class="tag">coming back</span></span><span>Low-level programming. I mean, really low level.</span></li>
+      <li><span class="name">Search and recursion<span class="tag">coming back</span></span><span>Recursion, searching, costs, backtracking and more computer science fun.</span></li>
+      <li><a href="wiki/">Programming wiki</a><span>Short notes on C pitfalls, each with a small example program.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap row">
+    <h2>Benchmarks and projects</h2>
+    <div>
+      <p class="lead">I try to keep my projects open source. Find them on <a href="https://github.com/paulorla">GitHub</a>.</p>
+      <ul class="plain links">
+        <li><a href="https://web.inf.ufpr.br/vri/databases/parking-lot-database/">The PKLot dataset</a><span>Parking lot images for occupancy detection.</span></li>
+        <li><a href="pklotConceptDrift.html">PKLot for concept drifts</a><span>A version of PKLot arranged to study drift.</span></li>
+        <li><a href="dynseframework.html">The Dynse framework</a><span>Dynamic classifier selection for drifting data streams.</span></li>
+        <li><a href="driftDatasets.html">Concept drift datasets</a><span>Datasets for evaluating drift-aware methods.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <h2>Contact</h2>
+    <div>
+      <address>Department of Informatics, Federal University of Paraná (UFPR)<br>Av. Cel. Francisco H. dos Santos, 100 – Jardim das Américas<br>Curitiba – PR, 81530-000, Brazil</address>
+      <p id="mail" hidden></p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/paulorla/">LinkedIn</a>
+        <a href="https://github.com/paulorla">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Google Scholar</a>
+        <a href="https://www.youtube.com/channel/UC_IbMylaF7HwDe1QDRVukuw">YouTube</a>
+      </div>
+      <div class="copy">© <span id="yr">2026</span> Paulo R. Lisboa de Almeida</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Email is assembled in the browser so spam bots can't scrape it.
+(function(){
+  var user = "paulo", domain = "inf.ufpr.br";
+  if(user){ var p = document.getElementById("mail"), a = user + "@" + domain;
+    p.innerHTML = 'Email: <a href="mailto:' + a + '">' + a + '</a>'; p.hidden = false; }
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+
+</script>
+<script src="assets/drift.js" defer></script>
+</body>
+</html>

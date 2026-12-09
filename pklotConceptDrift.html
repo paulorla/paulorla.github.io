@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PKLot for Concept Drift Scenarios · Paulo R. Lisboa de Almeida</title>
+<meta name="description" content="A protocol that turns the PKLot parking lot dataset into a concept drift benchmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Paulo R. Lisboa de Almeida</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="wiki/">Wiki</a></li>
+        <li><a href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Scholar</a></li>
+        <li><a href="http://lattes.cnpq.br/3557497581433497">Lattes</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="page-head">
+  <div class="wrap" style="display:block">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="index.html#projects">Projects</a></p>
+    <h1>The PKLot for concept drift scenarios</h1>
+    <p>A protocol that turns the PKLot parking lot dataset into a concept drift benchmark.</p>
+  </div>
+</div>
+<main id="main" class="page">
+  <div class="wrap">
+    <article class="prose">
+
+
+
+                        <h2 id="about-the-protocol">About The Protocol</h2>
+                        <p>This protocol use the real world <a href="https://web.inf.ufpr.br/vri/databases/parking-lot-database/">PKLot</a> [1] problem as a concept drift benchmark, as discussed in [2].</p>
+
+                        <h2 id="license">License</h2>
+                        <p><a href="http://creativecommons.org/licenses/by/4.0/" rel="license"><img src="https://i.creativecommons.org/l/by/4.0/88x31.png" alt="Creative Commons License" /></a>This database is licensed under a <span class="link-external"><a href="http://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International License</a></span>.</p>
+                        
+                        
+						<h2 id="protocol-definition">Protocol Definition</h2>
+
+						<ul>
+							<li>The problem is defined as classifying each individual parking space as vacant or occupied.</li>
+							<li>The LBP uniform [3] is defined as the feature set.</li>
+							<li>Days containing less than 50 samples for each class (vacant or occupied)  from the original dataset are not considered. These days were already removed in this version of the benchmark.</li>
+							<li>The parking lots are presented in the order UFPR04, UFPR05 and PUCPR. The images collected in each parking lot are ordered in the chronological order and each day represent a time step. Thus, the time steps are: Day1_UFPR04, ... , Last_UFPR04, Day1_UFPR05, ... , Last_UFPR05, Day1_PUCPR, ... , Last_PUCPR. This configuration generate a camera position change (UFPR04 to UFPR05) and then a parking lot change (UFPR05 to PUCPR).</li>
+							<li>At each time step, all instances of the current day must be classified. Also, at each time step (day) 50 samples from each class from the previous day are randomly selected for training. This configuration simulates a scenario where a human supervisor may label a small batch to update the classification system.</li>
+						</ul>
+
+						<h2 id="download">Download</h2>
+
+						<p>The files with the LBP uniform features, already extracted and ordered according to the proposed protocol: <code>PKLot-ConceptDrift.tar.gz</code><span class="pending-tag">download being restored</span></p>
+
+						<p>When you extract the tar.gz file, you will find several directories. The numbers in parenthesis in each directory represents the order that the data should be fed. First, the days in the UFPR04, then UFPR05 and Finally PUC. Each day is presented as a directory, named by a number in parenthesis representing its order, and the day that it was collected in the format YYYY-MM-DD. Inside the days folder you can find the LBP Uniform features extracted from each individual parking space, in the Weka/MOA (arff) format.</p>
+						                        
+                        <h2 id="references">References</h2>
+
+                        <ul>
+                            <li>
+                                [1] Almeida, P. R. L., Oliveira, L. S., Britto Jr, A., S., Silva Jr, E., Koerich,A.,<b> PKLot - A Robust dataset for parking lot classification</b>. Expert Systems with Applications, 42(11):4937-4949, 2015.
+                            </li>
+                            <li>[2] Almeida, P. R. L., Oliveira, L. S., Britto Jr, A., S., Sabourin, R.<b> Adapting Dynamic Classifier Selection for Concept Drift</b>. Expert Systems with Applications, 2018. <a href="https://www.sciencedirect.com/science/article/pii/S0957417418301611">.</a></li>
+                            <li>
+								[3] Ojala, T., Pietikainen, M., & Maenpaa, T. (2002, Jul). Multiresolution gray-scale and rotation invariant texture classification with local binary patterns. IEEE Transactions on Pattern Analysis and Machine Intelligence, 24(7), 971-987. doi: 10.1109/TPAMI.2002.1017623
+                            </li>
+                        </ul>
+                    
+    </article>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#about-the-protocol">About The Protocol</a></li><li><a href="#license">License</a></li><li><a href="#protocol-definition">Protocol Definition</a></li><li><a href="#download">Download</a></li><li><a href="#references">References</a></li></ol></aside>
+  </div>
+</main>
+<footer class="slim">
+  <div class="wrap">
+    <span>© 2026 Paulo R. Lisboa de Almeida</span>
+    <span><a href="index.html#contact">Contact</a> · <a href="https://github.com/paulorla">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>malloc · Paulo R. Lisboa de Almeida</title>
+<meta name="description" content="malloc: programming wiki note with example code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Paulo R. Lisboa de Almeida</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../../index.html#research">Research</a></li>
+        <li><a href="../../teaching/">Teaching</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../wiki/" aria-current="page">Wiki</a></li>
+        <li><a href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Scholar</a></li>
+        <li><a href="http://lattes.cnpq.br/3557497581433497">Lattes</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="page-head">
+  <div class="wrap" style="display:block">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../">Wiki</a></p>
+    <h1>malloc</h1>
+    
+  </div>
+</div>
+<main id="main" class="page">
+  <div class="wrap single">
+    <article class="prose">
+<p class="notice"><strong>This note is being moved from the previous site.</strong> The example is here; the explanation is coming back.</p>
+<p class="file">main.c · <a href="main.c">download</a></p><pre><code>#include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(){
+    int* val = (int*)malloc(sizeof(int));
+    if(!val){
+        //handle the error
+    }
+
+    *val = 50000;
+    printf(&quot;%d\n&quot;, *val);
+
+    free(val);
+
+    return 0;
+}</code></pre>
+    </article>
+    
+  </div>
+</main>
+<footer class="slim">
+  <div class="wrap">
+    <span>© 2026 Paulo R. Lisboa de Almeida</span>
+    <span><a href="../../index.html#contact">Contact</a> · <a href="https://github.com/paulorla">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
