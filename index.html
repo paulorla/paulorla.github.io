@@ -6,7 +6,7 @@
 <title>Paulo R. Lisboa de Almeida</title>
 <meta name="description" content="Professor at the Department of Informatics, Federal University of Paraná (UFPR). Machine Learning, Smart Cities and Concept Drift.">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -47,7 +47,7 @@
         <label for="t">Drift over time</label>
         <input id="t" type="range" min="0" max="100" value="0">
       </div>
-      <p class="viz-cap">Concept drift: the data moves and the original decision boundary (dashed) starts to fail. Circled points are misclassified by it. Drag the slider, or let it play.</p>
+      <p class="viz-cap">Concept drift: the data moves and the original decision boundary (dashed) starts to fail. Circled points are misclassified by it. Drag the slider to move time forward.</p>
     </div>
   </div>
 </div>
@@ -57,24 +57,9 @@
     <h2>Research</h2>
     <div>
       <p class="lead">I’m a Machine Learning researcher. Some selected publications:</p>
-      <ul class="plain pubs">
-        <li>
-          <span class="t">A systematic review on computer vision-based parking lot management applied on public datasets</span>
-          <span class="a">Almeida, P. R. L., Alves, J. H., Parpinelli, R. S., Barddal, J. P.</span><br>
-          <span class="v">Expert Systems with Applications (ESWA), 2022. <a href="https://www.sciencedirect.com/science/article/pii/S0957417422002032">PDF</a></span>
-        </li>
-        <li>
-          <span class="t">Naïve approaches to deal with concept drifts</span>
-          <span class="a">Almeida, P. R. L., Oliveira, L. S., Britto Jr., A. S., Barddal, J. P.</span><br>
-          <span class="v">IEEE SMC, Toronto, 2020. <a href="https://ieeexplore.ieee.org/document/9283360">PDF</a></span>
-        </li>
-        <li>
-          <span class="t">Adapting dynamic classifier selection for concept drift</span>
-          <span class="a">Almeida, P. R. L., Oliveira, L. S., Britto Jr., A. S., Sabourin, R.</span><br>
-          <span class="v">Expert Systems with Applications (ESWA), 2018. <a href="https://www.sciencedirect.com/science/article/pii/S0957417418301611">PDF</a></span>
-        </li>
-      </ul>
-      <p class="after"><a class="btn" href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">All publications on Google Scholar</a></p>
+      <div id="pubs" data-mode="selected" data-source="publications.bib"></div>
+      <noscript><p class="notice">The publication list needs JavaScript. <a href="publications.bib">Read the BibTeX file</a> instead.</p></noscript>
+      <p class="after btns"><a class="btn" href="publications.html">All publications</a> <a class="btn ghost-dark" href="https://scholar.google.com.br/citations?user=WYmvv0wAAAAJ&amp;hl=pt-BR">Google Scholar</a></p>
     </div>
   </div>
 </section>
@@ -139,5 +124,6 @@
 
 <script src="assets/main.js" defer></script>
 <script src="assets/drift.js" defer></script>
+<script src="assets/pubs.js" defer></script>
 </body>
 </html>

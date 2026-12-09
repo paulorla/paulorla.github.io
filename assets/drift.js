@@ -2,7 +2,6 @@
 (function(){
   var cv = document.getElementById("drift"), ctx = cv.getContext("2d"),
       sl = document.getElementById("t"), W = cv.width, H = cv.height;
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function rnd(seed){ return function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
   var r = rnd(42), pts = [];
   function gauss(){ return (r()+r()+r()+r()-2) * 1.1; }
@@ -34,11 +33,9 @@
     });
     ctx.restore();
   }
-  var t = 0, dir = 1, user = false;
-  function tick(){
-    if(!user){ t += dir * 0.0035; if(t >= 1){ t = 1; dir = -1; } if(t <= 0){ t = 0; dir = 1; } sl.value = t * 100; }
-    draw(t); requestAnimationFrame(tick);
-  }
-  sl.addEventListener("input", function(){ user = true; t = sl.value / 100; draw(t); });
-  if(reduce){ user = true; t = 0.55; sl.value = 55; draw(t); } else { tick(); }
+  // Static at rest: it only moves when the visitor moves the slider.
+  var START = 0.55;
+  sl.value = START * 100;
+  draw(START);
+  sl.addEventListener("input", function(){ draw(sl.value / 100); });
 })();
