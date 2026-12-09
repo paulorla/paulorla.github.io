@@ -5,7 +5,6 @@
 
   var box = document.getElementById("pubs");
   if (!box) return;
-  var mode = box.getAttribute("data-mode") || "list";           // "list" (flat) or "all" (grouped by year)
   var src = box.getAttribute("data-source") || "publications.bib";
 
   /* ------------------------------------------------------------------ BibTeX parsing */
@@ -237,27 +236,9 @@
     var list = sorted.map(function (x) { return x.e; });
     box.textContent = "";
 
-    if (mode === "list") {
-      var flat = el("ul", "plain pubs");
-      list.forEach(function (e) { flat.appendChild(renderItem(e)); });
-      box.appendChild(flat);
-      return;
-    }
-
-    var groups = [], byYear = {};
-    sorted.forEach(function (x) {
-      var label = x.y ? String(x.y) : "Other";
-      if (!byYear[label]) { byYear[label] = []; groups.push(label); }
-      byYear[label].push(x.e);
-    });
-    groups.forEach(function (label) {
-      var h = el("h2", null, label);
-      h.id = "y" + label;
-      box.appendChild(h);
-      var ul = el("ul", "plain pubs");
-      byYear[label].forEach(function (e) { ul.appendChild(renderItem(e)); });
-      box.appendChild(ul);
-    });
+    var flat = el("ul", "plain pubs");
+    list.forEach(function (e) { flat.appendChild(renderItem(e)); });
+    box.appendChild(flat);
   }
 
   function fail() {

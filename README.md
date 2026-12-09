@@ -62,7 +62,7 @@ e abra http://localhost:8000.
 ## Estrutura
 
 - `index.html`: página inicial
-- `publications.html` e `publications.bib`: publicações
+- `publications.bib`: lista de publicações (lida pela home)
 - `dynseframework.html`, `pklotConceptDrift.html`, `driftDatasets.html`: projetos (URLs do site antigo preservadas)
 - `deep_learning/`: slides das aulas
 - `teaching/`, `wiki/`: ensino e wiki de programação
